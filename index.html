@@ -266,16 +266,24 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 /* ---------- gallery ---------- */
 let items=[];
 try{items=JSON.parse(localStorage.getItem('yamal-items')||'[]')}catch(e){items=[]}
-const save=()=>{try{localStorage.setItem('yamal-items',JSON.stringify(items.filter(i=>!i.blob)))}catch(e){}};
+const save=()=>{try{localStorage.setItem('yamal-items',JSON.stringify(items.map(({blob,...r})=>r)))}catch(e){}};
+/* media files live in IndexedDB, keyed by item id */
+let dbp=null;
+const idb=()=>dbp||(dbp=new Promise((res,rej)=>{const r=indexedDB.open('yamal-media',1);r.onupgradeneeded=()=>r.result.createObjectStore('m');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+const tx=async(mode,fn)=>{const d=await idb();return new Promise((res,rej)=>{const t=d.transaction('m',mode);const q=fn(t.objectStore('m'));t.oncomplete=()=>res(q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})};
+const putMedia=(id,f)=>tx('readwrite',s=>s.put(f,id));
+const getMedia=id=>tx('readonly',s=>s.get(id));
+const delMedia=id=>tx('readwrite',s=>s.delete(id));
+items.filter(i=>i.media).forEach(it=>getMedia(it.id).then(f=>{if(f)it.blob=URL.createObjectURL(f);else it.media=false;render()}).catch(()=>{}));
 function render(){
  const all=[...items].reverse();
  if(!all.length){$("gal").innerHTML="<p class=\"note\">لا توجد مشاركات بعد، كن أول من يشارك.</p>";return}
  $('gal').innerHTML=all.map((it,n)=>`<article class="item">
-  ${it.blob?(it.video?`<video src="${it.blob}" controls></video>`:`<img src="${it.blob}" alt="${esc(it.title)}">`):`<div class="ph">${esc(it.type)}</div>`}
+  ${it.media&&!it.blob?'<div class="ph">جارٍ تحميل الملف…</div>':it.blob?(it.video?`<video src="${it.blob}" controls></video>`:`<img src="${it.blob}" alt="${esc(it.title)}">`):`<div class="ph">${esc(it.type)}</div>`}
   <div class="t"><h3>${esc(it.title)}</h3>${it.text?`<p>${esc(it.text)}</p>`:''}<p class="by">${esc(it.by)} · ${esc(it.type)}</p></div>
   ${it.id?`<button type="button" data-del="${esc(it.id)}">حذف</button>`:''}</article>`).join('');
 }
-$('gal').addEventListener('click',e=>{const id=e.target.dataset&&e.target.dataset.del;if(!id)return;items=items.filter(i=>i.id!==id);save();render()});
+$('gal').addEventListener('click',e=>{const id=e.target.dataset&&e.target.dataset.del;if(!id)return;items=items.filter(i=>i.id!==id);save();render();delMedia(id).catch(()=>{})});
 let file=null;
 const setFile=f=>{if(!f)return;if(!/^(image|video)\//.test(f.type)){$('fileName').textContent='الملف يجب أن يكون صورة أو فيديو';return}file=f;$('fileName').textContent=' — '+f.name};
 $('sFile').addEventListener('change',e=>setFile(e.target.files[0]));
@@ -287,8 +295,9 @@ drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDe
 $('shareForm').addEventListener('submit',e=>{
  e.preventDefault();
  const it={id:String(Date.now()),title:$('sTitle').value.trim(),type:$('sType').value,text:$('sText').value.trim(),by:$('sName').value.trim()};
- if(file){it.blob=URL.createObjectURL(file);it.video=file.type.startsWith('video')}
+ if(file){it.blob=URL.createObjectURL(file);it.video=file.type.startsWith('video');it.media=true}
  items.push(it);save();render();
+ if(file)putMedia(it.id,file).catch(()=>{$('sMsg').textContent='أُضيفت مشاركتك، لكن تعذّر حفظ الملف على هذا الجهاز (قد يكون كبيرًا جدًا)، فسيختفي عند إعادة فتح الصفحة.'});
  e.target.reset();file=null;$('fileName').textContent='';
  $('sMsg').textContent='شكرًا لك! أُضيفت مشاركتك إلى المعرض.';
 });
