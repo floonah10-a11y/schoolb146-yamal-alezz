@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>يامال العز</title>
+<meta name="claude:search" content="موقع وطني عربي باسم يامال العز يحتفي بالوطن والجنود. يتصفح الزائر أقسام الوطن والجنود، ويضيف صوره وقصصه، ويصدر شهادة تقدير باسمه يحمّلها أو يحفظها. تصميم بالأخضر الداكن المزرق مع صورة جندي في الميدان وعبارة يامال العز نرددها وجنودنا تجسدها.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f7f6,#0e2524);--bg2:light-dark(#e3ecea,#133130);
+--ink:light-dark(#0e2524,#f1ead9);--mut:light-dark(#4a5e5b,#a9bcb8);
+--green:#164a48;--green2:#1f5e5a;--sand:#e8efed;--gold:#c8d2cf;--red:#2f7d76;
+--card:light-dark(#ffffff,#173836);--line:light-dark(#c9d8d5,#25504c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "IBM Plex Sans Arabic","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif;line-height:1.35;margin:0;letter-spacing:0}
+p{margin:0}
+a{color:inherit}
+html{scroll-padding-top:110px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:20px}
+
+header{position:sticky;top:0;z-index:10;background:var(--green);color:var(--sand)}
+header .school{background:#0a1f1e;color:#e8efed;text-align:center;font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;font-size:15px;padding:6px 16px;line-height:1.6}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{font-family:"Noto Kufi Arabic";font-weight:800;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo svg.sa{width:45px;height:30px;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:700;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--green2)}
+
+.hero{background:var(--green);color:var(--sand);position:relative;overflow:hidden}
+.hero .wrap{padding-block:44px 0;text-align:center}.hero p{margin-inline:auto}.hero .cta{justify-content:center}
+.banner{background:var(--green)}.banner img{display:block;width:100%;max-width:1600px;margin-inline:auto;height:auto;max-height:78vh;object-fit:cover;object-position:60% 50%}
+.hero h1{font-size:clamp(34px,6vw,58px);color:#fff;line-height:1.25}
+.hero h1 span{display:block;font-size:.5em;color:var(--gold);font-weight:700;margin-top:8px}
+.hero p{margin-top:18px;max-width:34em;color:#d6e4e1}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;padding-bottom:40px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font:700 16px "IBM Plex Sans Arabic";text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.pri{background:var(--gold);color:#0e2524}
+.btn.sec{border-color:var(--sand);color:var(--sand);background:transparent}
+.btn.dark{background:var(--green);color:var(--sand)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero svg.art{width:100%;height:auto;display:block;align-self:end}
+@keyframes wave{0%,100%{transform:skewY(0)}50%{transform:skewY(-3deg)}}
+
+
+section{padding-block:72px}
+.band-sand{background:var(--bg2)}
+.head{max-width:44em;margin-bottom:36px}
+.head h2{font-size:clamp(28px,4vw,42px)}
+.head h2 small{display:block;font-size:.45em;color:var(--red);font-weight:700;margin-bottom:6px}
+.head p{margin-top:14px;color:var(--mut);font-size:18px}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.lead{font-family:"Noto Kufi Arabic";font-weight:700;font-size:clamp(22px,3vw,30px);line-height:1.6;color:var(--green2)}
+:root[data-theme=dark] .lead{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lead{color:var(--gold)}}
+.values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+.val{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.val h3{font-size:18px;color:var(--red)}
+.val p{font-size:15px;color:var(--mut);margin-top:4px;line-height:1.8}
+.watan>div{max-width:900px}.watan .values{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:860px){.watan .values{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.soldiers{background:var(--green);color:var(--sand)}
+.soldiers .head p{color:#cddcd9}
+.soldiers .head h2 small{color:var(--gold)}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pil{background:var(--green2);border-radius:16px;padding:26px;border-top:4px solid var(--gold)}
+.pil svg{width:44px;height:44px;margin-bottom:12px}
+.pil h3{font-size:21px;color:#fff}
+.pil p{margin-top:8px;color:#cddcd9;font-size:16px}
+.quote{margin-top:40px;font-family:"Noto Kufi Arabic";font-weight:700;font-size:clamp(20px,3vw,28px);color:var(--gold);text-align:center;line-height:1.7}
+
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:28px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.item img,.item video{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#000}
+.item .ph{aspect-ratio:4/3;display:grid;place-items:center;background:var(--green2);color:var(--gold);font-family:"Noto Kufi Arabic";font-weight:700;padding:16px;text-align:center}
+.item div.t{padding:14px}
+.item h3{font-size:17px}
+.item p{font-size:15px;color:var(--mut);margin-top:4px;line-height:1.8}
+.item .by{font-size:13px;color:var(--mut);margin-top:8px}
+.item button{margin:0 14px 14px;align-self:flex-start;background:none;border:1px solid var(--line);color:var(--mut);border-radius:8px;min-height:36px;padding:0 12px;font:14px "IBM Plex Sans Arabic";cursor:pointer}
+
+form{display:grid;gap:16px}
+.form-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,textarea,select{font:16px "IBM Plex Sans Arabic";padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical;line-height:1.8}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--mut);cursor:pointer;font-weight:400}
+.drop.on{border-color:var(--gold);background:var(--bg2)}
+.drop input{display:none}
+.note{font-size:13px;color:var(--mut);line-height:1.7}
+.msg{font-weight:700;color:var(--green2);min-height:1.5em}
+
+.cert-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px;align-items:start}
+#certOut{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+#certImg{width:100%;height:auto;display:block;border-radius:8px}
+.cert-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+footer{background:#0a1f1e;color:#cfc5ad;padding-block:40px;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .logo{color:var(--sand)}
+
+@media(max-width:860px){
+ .hero .wrap,.split,.cert-grid{grid-template-columns:minmax(0,1fr)}
+ .pillars{grid-template-columns:minmax(0,1fr)}
+ .cta{padding-bottom:8px}
+}
+@media(max-width:520px){.values,.row2{grid-template-columns:minmax(0,1fr)}nav a{padding:8px;font-size:14px}section{padding-block:52px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="school">الابتدائية السادسة والأربعون بعد المئة</div>
+ <div class="wrap">
+  <a class="logo" href="#top">يامال العز</a>
+  <nav aria-label="أقسام الموقع">
+   <a href="#watan">الوطن</a><a href="#jonood">الجنود</a><a href="#share">شارك</a><a href="#cert">الشهادات</a>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+<div class="banner"><img src="hero.jpg" alt="جندي في الميدان وخلفه آليات عسكرية، مع عبارة: يامَال العز نردّدها.. وجنودنا تجسّدها"></div>
+<section class="hero" style="padding-block:0">
+ <div class="wrap">
+  <div>
+   <h1>وطننا فخرنا<span>وقلوبنا تنبض بالولاء</span></h1>
+   <p>هنا نحتفي بذكريات الشهادة، ونسرد حكايا الأبطال الذين سطّروا أسمى معاني التضحية في سبيل الوطن الغالي. مكانٌ يروي قصص الفخر، ويجمع أحلام الأحبة الذين حملوا الراية وصانوا الأمن والسلام.</p>
+   <div class="cta">
+    <a class="btn pri" href="#cert">احصل على شهادة تقدير ←</a>
+    <a class="btn sec" href="#share">شارك قصتك</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="watan">
+ <div class="wrap watan">
+  <div>
+   <div class="head" style="margin-bottom:20px">
+    <h2><small>قسم الوطن</small>الوطن هو القلب النابض في صدورنا</h2>
+   </div>
+   <p class="lead">هو الأرض التي احتوت أجدادنا، وزرعت الأمل في أعناقنا.</p>
+   <p style="margin-top:16px;color:var(--mut)">رغم كل التحديات، يبقى وطننا منارة الأمان، مشعلًا ينير دروبنا ويجمعنا تحت سمائه. نحن هنا لنروي حكاياته، ونحتفظ بذكرياته، ونعزز قيمه التي تجسّد أصالة شعبٍ يصنع مستقبله بحبٍّ وإصرار.</p>
+   <div class="values">
+    <div class="val"><h3>الأصالة</h3><p>جذورٌ ضاربة في أرضٍ احتضنت الأجداد.</p></div>
+    <div class="val"><h3>الأمان</h3><p>منارةٌ تجمعنا تحت سماءٍ واحدة.</p></div>
+    <div class="val"><h3>الذاكرة</h3><p>حكاياتٌ نرويها كي لا تغيب.</p></div>
+    <div class="val"><h3>المستقبل</h3><p>شعبٌ يبني غده بحبٍّ وإصرار.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="soldiers" id="jonood">
+ <div class="wrap">
+  <div class="head">
+   <h2><small>قسم الجنود</small>الجنود هم عزيمة الوطن وإرادته الحية</h2>
+   <p>هم سوار الأمان على حدودنا، ومن يضحّون بالغالي والنفيس ليظل علمنا شامخًا. في هذا الركن نكرّم أبطالنا الذين حملوا السلاح بقلبٍ مفعم بالحب والفداء، ونشارك قصصهم وصورهم وفيديوهات تخلّد عطاءهم.</p>
+  </div>
+  <div class="pillars">
+   <div class="pil"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 L40 10 V24 C40 34 32 41 24 44 C16 41 8 34 8 24 V10z" fill="none" stroke="#c8d2cf" stroke-width="3"/><path d="M17 24l5 5 9-10" fill="none" stroke="#e8efed" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>سوار الأمان</h3><p>يقفون على الحدود ليلًا ونهارًا، كي ننام آمنين في بيوتنا.</p></div>
+   <div class="pil"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42 C10 32 4 24 4 16 a10 10 0 0 1 20 -4 a10 10 0 0 1 20 4 c0 8 -6 16 -20 26z" fill="none" stroke="#c8d2cf" stroke-width="3"/></svg><h3>قلبٌ مفعم بالفداء</h3><p>حملوا السلاح حبًّا لا واجبًا فحسب، وقدّموا الغالي والنفيس.</p></div>
+   <div class="pil"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 6h22l6 6v30H10z" fill="none" stroke="#c8d2cf" stroke-width="3"/><path d="M16 20h16M16 27h16M16 34h10" stroke="#e8efed" stroke-width="3" stroke-linecap="round"/></svg><h3>قصةٌ تستحق أن تُروى</h3><p>كل جندي حكاية شجاعة، نجمعها هنا بالصورة والكلمة والفيديو.</p></div>
+  </div>
+  <p class="quote">شكرًا لمن يقف على الجبهات حاميًا لهذه البلاد..</p>
+ </div>
+</section>
+
+<section class="band-sand" id="share">
+ <div class="wrap">
+  <div class="head">
+   <h2><small>مساهمات الزوار</small>شارك في هذا التراث الحي</h2>
+   <p>أرسل لنا صورك وفيديوهاتك التي تعبّر عن حبك لوطنك، أو قصص تخليدٍ لأبطالنا. نحن نقدّر جهود كل قلبٍ ينبض بالانتماء، وسنحرص على نشر أجمل لحظاتك لتلهم الجميع.</p>
+  </div>
+  <div class="split" style="align-items:start">
+   <div class="form-card">
+    <form id="shareForm">
+     <div class="row2">
+      <label>اسمك<input id="sName" required maxlength="60" autocomplete="name"></label>
+      <label>نوع المشاركة
+       <select id="sType"><option>حب الوطن</option><option>قصة بطل</option><option>ذكرى شهيد</option><option>صورة من الميدان</option></select>
+      </label>
+     </div>
+     <label>العنوان<input id="sTitle" required maxlength="80"></label>
+     <label>القصة أو الوصف<textarea id="sText" maxlength="1200"></textarea></label>
+     <label class="drop" id="drop" tabindex="0">اسحب صورة أو فيديو هنا، أو اضغط للاختيار
+      <input type="file" id="sFile" accept="image/*,video/*">
+      <span id="fileName" class="note"></span>
+     </label>
+     <button class="btn dark" type="submit">أضف مشاركتي</button>
+     <p class="msg" id="sMsg" role="status"></p>
+     <p class="note">تظهر المشاركة في المعرض على هذا الجهاز فورًا. يتطلب نشرها لجميع الزوار ربط الموقع بخادم لاستقبال المشاركات ومراجعتها.</p>
+    </form>
+   </div>
+   <div>
+    <h3 style="font-size:22px">معرض المشاركات</h3>
+    <div class="gal" id="gal"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="cert">
+ <div class="wrap">
+  <div class="head">
+   <h2><small>إصدار الشهادات</small>كل بذرة وفاءٍ تستحق الحصاد</h2>
+   <p>املأ بياناتك لنقدّم لك شهادة تقديرٍ تخلّد عطاءك الوطني. يمكنك تحميلها أو طباعتها أو مشاركتها مع الأحبة، لتظل شهادة فخرٍ تذكّرنا جميعًا بأن العزّة وطنٌ لا يغيب.</p>
+  </div>
+  <div class="cert-grid">
+   <div class="form-card">
+    <form id="certForm">
+     <label>الاسم الكامل<input id="cName" required maxlength="50" value="محمد عبدالله"></label>
+     <label>سبب التقدير
+      <select id="cReason">
+       <option>تقديرًا لحبه الصادق للوطن وانتمائه الأصيل</option>
+       <option>تقديرًا لمشاركته في تخليد قصص الأبطال</option>
+       <option>تقديرًا لعطائه وخدمته الوطنية المخلصة</option>
+       <option>وفاءً لذكرى الشهداء وتضحياتهم</option>
+      </select>
+     </label>
+     <label>الصفة (اختياري)<input id="cRole" maxlength="40" placeholder="مثال: متطوع، معلم، جندي"></label>
+     <label>اللون
+      <select id="cTheme"><option value="green">الأخضر والذهبي</option><option value="sand">الرملي والأحمر</option></select>
+     </label>
+     <button class="btn dark" type="submit">أصدر الشهادة</button>
+    </form>
+   </div>
+   <div id="certOut">
+    <img id="certImg" alt="معاينة شهادة التقدير">
+    <div class="cert-actions">
+     <button class="btn pri" id="dl" type="button">تحميل الشهادة</button>
+     <button class="btn dark" id="pr" type="button">طباعة</button>
+     <button class="btn dark" id="cp" type="button">نسخ نص المشاركة</button>
+    </div>
+    <p class="msg" id="cMsg" role="status"></p>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span class="logo">يامال العز</span>
+  <p>العزّة وطنٌ لا يغيب. — جميع الحقوق محفوظة © <span id="yr"></span></p>
+ </div>
+</footer>
+
+<canvas id="cv" width="1600" height="1130" hidden></canvas>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+$('yr').textContent=new Date().getFullYear();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- gallery ---------- */
+let items=[];
+try{items=JSON.parse(localStorage.getItem('yamal-items')||'[]')}catch(e){items=[]}
+const save=()=>{try{localStorage.setItem('yamal-items',JSON.stringify(items.filter(i=>!i.blob)))}catch(e){}};
+function render(){
+ const all=[...items].reverse();
+ if(!all.length){$("gal").innerHTML="<p class=\"note\">لا توجد مشاركات بعد، كن أول من يشارك.</p>";return}
+ $('gal').innerHTML=all.map((it,n)=>`<article class="item">
+  ${it.blob?(it.video?`<video src="${it.blob}" controls></video>`:`<img src="${it.blob}" alt="${esc(it.title)}">`):`<div class="ph">${esc(it.type)}</div>`}
+  <div class="t"><h3>${esc(it.title)}</h3>${it.text?`<p>${esc(it.text)}</p>`:''}<p class="by">${esc(it.by)} · ${esc(it.type)}</p></div>
+  ${it.id?`<button type="button" data-del="${esc(it.id)}">حذف</button>`:''}</article>`).join('');
+}
+$('gal').addEventListener('click',e=>{const id=e.target.dataset&&e.target.dataset.del;if(!id)return;items=items.filter(i=>i.id!==id);save();render()});
+let file=null;
+const setFile=f=>{if(!f)return;if(!/^(image|video)\//.test(f.type)){$('fileName').textContent='الملف يجب أن يكون صورة أو فيديو';return}file=f;$('fileName').textContent=' — '+f.name};
+$('sFile').addEventListener('change',e=>setFile(e.target.files[0]));
+const drop=$('drop');
+['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('on')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('on')}));
+drop.addEventListener('drop',e=>setFile(e.dataTransfer.files[0]));
+drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('sFile').click()}});
+$('shareForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const it={id:String(Date.now()),title:$('sTitle').value.trim(),type:$('sType').value,text:$('sText').value.trim(),by:$('sName').value.trim()};
+ if(file){it.blob=URL.createObjectURL(file);it.video=file.type.startsWith('video')}
+ items.push(it);save();render();
+ e.target.reset();file=null;$('fileName').textContent='';
+ $('sMsg').textContent='شكرًا لك! أُضيفت مشاركتك إلى المعرض.';
+});
+render();
+
+/* ---------- certificate ---------- */
+const cv=$('cv'),ctx=cv.getContext('2d');
+const themes={green:{bg:'#164a48',frame:'#c8d2cf',ink:'#f3f7f6',sub:'#e8efed',acc:'#c8d2cf'},
+ sand:{bg:'#f3f7f6',frame:'#2f7d76',ink:'#0e2524',sub:'#4a5e5b',acc:'#164a48'}};
+const today=()=>{const d=new Date();return d.getFullYear()+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0')};
+function wrapText(t,x,y,max,lh){const w=t.split(' ');let line='';for(const word of w){const test=line?line+' '+word:word;if(ctx.measureText(test).width>max&&line){ctx.fillText(line,x,y);line=word;y+=lh}else line=test}ctx.fillText(line,x,y)}
+async function drawCert(){
+ try{await Promise.all(['800 60px "Noto Kufi Arabic"','700 40px "Noto Kufi Arabic"','400 30px IBM Plex Sans Arabic','700 30px IBM Plex Sans Arabic'].map(f=>document.fonts.load(f,'عز')))}catch(e){}
+ const t=themes[$('cTheme').value],W=cv.width,H=cv.height,cx=W/2;
+ ctx.fillStyle=t.bg;ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle=t.frame;ctx.lineWidth=14;ctx.strokeRect(40,40,W-80,H-80);
+ ctx.lineWidth=3;ctx.strokeRect(70,70,W-140,H-140);
+ // corner ornaments
+ ctx.fillStyle=t.frame;[[70,70],[W-70,70],[70,H-70],[W-70,H-70]].forEach(([x,y])=>{ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/4);ctx.fillRect(-18,-18,36,36);ctx.restore()});
+ ctx.direction='rtl';ctx.textAlign='center';ctx.textBaseline='alphabetic';
+ // star emblem
+ ctx.save();ctx.translate(cx,185);ctx.beginPath();for(let i=0;i<10;i++){const r=i%2?22:52,a=-Math.PI/2+i*Math.PI/5;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.closePath();ctx.fillStyle=t.acc;ctx.fill();ctx.restore();
+ ctx.fillStyle=t.sub;ctx.font='700 34px "Noto Kufi Arabic"';ctx.fillText('يامال العز',cx,300);
+ ctx.fillStyle=t.ink;ctx.font='800 92px "Noto Kufi Arabic"';ctx.fillText('شهادة تقدير',cx,420);
+ ctx.fillStyle=t.sub;ctx.font='400 36px IBM Plex Sans Arabic';ctx.fillText('تُمنح هذه الشهادة بكل فخرٍ واعتزاز إلى',cx,510);
+ const name=$('cName').value.trim()||'—';
+ ctx.fillStyle=t.acc;ctx.font='800 84px "Noto Kufi Arabic"';ctx.fillText(name,cx,630);
+ const nw=Math.min(ctx.measureText(name).width+80,W-300);ctx.fillRect(cx-nw/2,660,nw,4);
+ const role=$('cRole').value.trim();
+ if(role){ctx.fillStyle=t.sub;ctx.font='700 34px IBM Plex Sans Arabic';ctx.fillText(role,cx,715)}
+ ctx.fillStyle=t.ink;ctx.font='400 40px IBM Plex Sans Arabic';wrapText($('cReason').value+'، لتظل شهادة فخرٍ تذكّرنا جميعًا بأن العزّة وطنٌ لا يغيب.',cx,role?800:785,W-420,66);
+ ctx.font='700 30px IBM Plex Sans Arabic';ctx.fillStyle=t.sub;
+ ctx.textAlign='right';ctx.fillText('التاريخ: '+today(),W-170,H-140);
+ ctx.textAlign='left';ctx.fillText('الابتدائية السادسة والأربعون بعد المئة',170,H-140);
+ $('certImg').src=cv.toDataURL('image/png');
+ $('cMsg').textContent='';
+}
+$('certForm').addEventListener('submit',e=>{e.preventDefault();drawCert();$('certOut').scrollIntoView({block:'nearest'})});
+$('cTheme').addEventListener('change',drawCert);
+$('dl').addEventListener('click',()=>{
+ try{const a=document.createElement('a');a.href=$('certImg').src;a.download='شهادة-تقدير-'+($('cName').value.trim()||'يامال-العز')+'.png';document.body.appendChild(a);a.click();a.remove();
+ $('cMsg').textContent='إن لم يبدأ التحميل، اضغط مطولًا على الشهادة أو انقر بالزر الأيمن واختر «حفظ الصورة».'}catch(e){$('cMsg').textContent='اضغط مطولًا على الشهادة أو انقر بالزر الأيمن واختر «حفظ الصورة».'}
+});
+$('pr').addEventListener('click',()=>{
+ try{const w=window.open('');if(!w)throw 0;w.document.write('<title>شهادة تقدير</title><img src="'+$('certImg').src+'" style="width:100%" onload="print()">');w.document.close()}
+ catch(e){$('cMsg').textContent='الطباعة غير متاحة هنا؛ احفظ الصورة ثم اطبعها من جهازك.'}
+});
+$('cp').addEventListener('click',async()=>{
+ const txt='حصلت على شهادة تقدير من «يامال العز» — '+$('cReason').value+'. العزّة وطنٌ لا يغيب.';
+ try{await navigator.clipboard.writeText(txt);$('cMsg').textContent='نُسخ النص، شاركه مع أحبتك مع صورة الشهادة.'}catch(e){$('cMsg').textContent=txt}
+});
+drawCert();
+}
+</script>
+</body>
+</html>
