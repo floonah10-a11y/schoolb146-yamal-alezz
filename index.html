@@ -187,7 +187,7 @@ footer .logo{color:var(--sand)}
   <div class="form-card steps">
    <ol>
     <li><b>افتح نموذج المشاركة</b> واكتب اسمك وعنوان مشاركتك وقصتك.</li>
-    <li><b>أرفق صورتك أو رابط الفيديو</b> الذي يعبّر عن حبك لوطنك أو يخلّد أحد أبطالنا.</li>
+    <li><b>أرفق صورتك أو الفيديو</b> الذي يعبّر عن حبك لوطنك أو يخلّد أحد أبطالنا.</li>
     <li><b>تراجع المدرسة المشاركات</b>، وتُنشر أجملها هنا في المعرض لتلهم الجميع.</li>
    </ol>
    <a class="btn dark" id="formBtn" href="#" target="_blank" rel="noopener">افتح نموذج المشاركة ←</a>
@@ -297,8 +297,8 @@ async function loadGal(){
   $('gal').innerHTML='<p class="note">جارٍ تحميل المشاركات…</p>';
   try{const r=await fetch(SHEET_CSV,{cache:'no-store'});if(!r.ok)throw 0;
    const rows=parseCSV(await r.text());const hd=rows.shift()||[];
-   const col=k=>hd.findIndex(x=>x.includes(k));
-   const c={by:col('الاسم'),type:col('نوع'),title:col('العنوان'),text:col('القصة'),link:col('رابط'),ok:col('نشر')};
+   const col=(...ks)=>{for(let i=hd.length-1;i>=0;i--)if(ks.some(k=>hd[i].includes(k)))return i;return -1};
+   const c={by:col('الاسم'),type:col('نوع'),title:col('العنوان'),text:col('القصة'),link:col('الفيديو','رابط'),ok:col('نشر')};
    const fromSheet=rows.filter(r=>c.ok>=0&&(r[c.ok]||'').trim()==='نعم')
     .map(r=>({by:r[c.by]||'',type:r[c.type]||'',title:r[c.title]||'',text:r[c.text]||'',link:r[c.link]||''}));
    list=fromSheet.reverse().concat(list);
