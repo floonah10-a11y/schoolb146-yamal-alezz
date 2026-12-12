@@ -102,6 +102,7 @@ textarea{min-height:110px;resize:vertical;line-height:1.8}
 .msg{font-weight:700;color:var(--green2);min-height:1.5em}
 
 .cert-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px;align-items:start}
+#certOut[hidden]{display:none}.cert-grid:has(#certOut[hidden]){grid-template-columns:minmax(0,640px);justify-content:center}
 #certOut{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
 #certImg{width:100%;height:auto;display:block;border-radius:8px}
 .cert-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
@@ -209,7 +210,7 @@ footer .staff b{color:#fff}
   <div class="cert-grid">
    <div class="form-card">
     <form id="certForm">
-     <label>الاسم الكامل<input id="cName" required maxlength="50" value="محمد عبدالله"></label>
+     <label>الاسم الكامل<input id="cName" required maxlength="50" placeholder="اكتب اسمك هنا" autocomplete="name"></label>
      <label>سبب التقدير
       <select id="cReason">
        <option>تقديرًا لحبه الصادق للوطن وانتمائه الأصيل</option>
@@ -225,7 +226,7 @@ footer .staff b{color:#fff}
      <button class="btn dark" type="submit">أصدر الشهادة</button>
     </form>
    </div>
-   <div id="certOut">
+   <div id="certOut" hidden>
     <img id="certImg" alt="معاينة شهادة التقدير">
     <div class="cert-actions">
      <button class="btn pri" id="dl" type="button">تحميل الشهادة</button>
@@ -347,8 +348,8 @@ async function drawCert(){
  $('certImg').src=cv.toDataURL('image/png');
  $('cMsg').textContent='';
 }
-$('certForm').addEventListener('submit',e=>{e.preventDefault();drawCert();$('certOut').scrollIntoView({block:'nearest'})});
-$('cTheme').addEventListener('change',drawCert);
+$('certForm').addEventListener('submit',e=>{e.preventDefault();if(!$('cName').value.trim()){$('cName').value='';$('cName').reportValidity();return}drawCert().then(()=>{$('certOut').hidden=false;$('certOut').scrollIntoView({block:'nearest'})})});
+$('cTheme').addEventListener('change',()=>{if(!$('certOut').hidden)drawCert()});
 $('dl').addEventListener('click',()=>{
  try{const a=document.createElement('a');a.href=$('certImg').src;a.download='شهادة-تقدير-'+($('cName').value.trim()||'يامال-العز')+'.png';document.body.appendChild(a);a.click();a.remove();
  $('cMsg').textContent='إن لم يبدأ التحميل، اضغط مطولًا على الشهادة أو انقر بالزر الأيمن واختر «حفظ الصورة».'}catch(e){$('cMsg').textContent='اضغط مطولًا على الشهادة أو انقر بالزر الأيمن واختر «حفظ الصورة».'}
@@ -361,7 +362,6 @@ $('cp').addEventListener('click',async()=>{
  const txt='حصلت على شهادة تقدير من «يامال العز» — '+$('cReason').value+'. العزّة وطنٌ لا يغيب.';
  try{await navigator.clipboard.writeText(txt);$('cMsg').textContent='نُسخ النص، شاركه مع أحبتك مع صورة الشهادة.'}catch(e){$('cMsg').textContent=txt}
 });
-drawCert();
 }
 </script>
 </body>
