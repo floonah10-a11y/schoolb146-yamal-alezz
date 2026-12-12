@@ -260,6 +260,8 @@ const FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSdwaQm0vlJl7Kt5TNIJAp_v
 const SHEET_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vSKrLFtzlckwPDkjNT0rhFejoTHh3Pnp3PAic8MW2x5rd2rXDsFLohSnWGT_o4E9Pem16b0XZ7J4ABe/pub?output=csv';
 /* مشاركات تضاف يدويًا (اختياري): {title,type,text,by,link} — link رابط يوتيوب أو Google Drive أو صورة */
 const posts=[];
+/* مشاركات محذوفة من المعرض: معرّف ملف Drive لكل منها */
+const HIDDEN=['1Qt6cuumluDdQaY-3Wydxx_OhVL35L5jY'];
 
 if(FORM_URL){$('formBtn').href=FORM_URL}else{$('formBtn').removeAttribute('href');$('formBtn').setAttribute('aria-disabled','true');$('formBtn').style.opacity=.6;$('formNote').textContent='يُفعَّل نموذج المشاركة قريبًا.'}
 
@@ -299,7 +301,7 @@ async function loadGal(){
    const rows=parseCSV(await r.text());const hd=rows.shift()||[];
    const col=(...ks)=>{for(let i=hd.length-1;i>=0;i--)if(ks.some(k=>hd[i].includes(k)))return i;return -1};
    const c={by:col('الاسم'),type:col('نوع'),title:col('العنوان'),text:col('القصة'),link:col('الفيديو','رابط'),ok:col('نشر')};
-   const fromSheet=rows.filter(r=>r.some(x=>x.trim())&&(c.ok<0||(r[c.ok]||'').trim()!=='لا'))
+   const fromSheet=rows.filter(r=>r.some(x=>x.trim())&&!HIDDEN.some(id=>(r[c.link]||'').includes(id))&&(c.ok<0||(r[c.ok]||'').trim()!=='لا'))
     .map(r=>({by:r[c.by]||'',type:r[c.type]||'',title:r[c.title]||'',text:r[c.text]||'',link:r[c.link]||''}));
    list=fromSheet.reverse().concat(list);
   }catch(e){renderGal(list);$('gal').insertAdjacentHTML('afterbegin','<p class="note">تعذّر تحميل المشاركات الآن، حاول لاحقًا.</p>');return}
