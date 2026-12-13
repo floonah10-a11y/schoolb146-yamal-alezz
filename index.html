@@ -112,6 +112,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 footer .logo{color:var(--sand)}
 footer .staff{justify-content:center;gap:12px 56px;font-size:18px;padding-bottom:24px;margin-bottom:24px;border-bottom:1px solid #25504c}
 footer .staff b{color:#fff}
+footer .staff p{text-align:center}footer .staff p:first-child{flex:0 0 100%}
+@media(max-width:520px){footer .staff{flex-wrap:wrap;gap:12px 0;font-size:16px}footer .staff p:not(:first-child){flex:0 0 50%}footer .staff p:not(:first-child) b{display:block}}
 
 @media(max-width:860px){
  .hero .wrap,.split,.cert-grid{grid-template-columns:minmax(0,1fr)}
